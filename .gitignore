@@ -1,0 +1,5 @@
+firmware/build/
+firmware/build-sim/
+tests/test_app
+__pycache__/
+.pytest_cache/

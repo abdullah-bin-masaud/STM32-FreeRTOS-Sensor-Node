@@ -1,0 +1,31 @@
+name: firmware
+on: [push, pull_request]
+jobs:
+  build-test-simulate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi make python3-pytest
+      - name: Host unit tests (gcc + AddressSanitizer + UBSan)
+        run: make -C tests test
+      - name: Python telemetry decoder tests
+        run: python3 -m pytest -q tests/test_telemetry_py.py
+      - name: Firmware build (hardware)
+        run: make -C firmware
+      - name: Firmware build (Renode simulation)
+        run: make -C firmware SIM=1
+      - name: Renode
+        run: |
+          curl -sL -o renode.tgz https://github.com/renode/renode/releases/download/v1.17.1/renode-1.17.1.linux-portable.tar.gz
+          mkdir -p ~/tools && tar xzf renode.tgz -C ~/tools
+      - name: Simulated scenario (boot, alarms, CLI)
+        run: python3 tools/sim_test.py --renode ~/tools/renode_1.17.1-portable/renode
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firmware-and-logs
+          path: |
+            firmware/build/sensor_node.elf
+            firmware/build/sensor_node.bin
+            docs/sim_uart_log.txt

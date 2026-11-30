@@ -1,0 +1,17 @@
+# Renode script: STM32F4-Discovery + Si7021 on I2C1, firmware on USART2.
+#   renode renode/sensor_node.resc          (GUI: opens a UART window)
+$name?="sensor-node"
+$bin?=@firmware/build-sim/sensor_node.elf
+
+mach create $name
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery-kit.repl
+machine LoadPlatformDescriptionFromString "si7021: Sensors.SI70xx @ i2c1 0x40 { model: Model.SI7021 }"
+# the firmware runs from the 16 MHz HSI oscillator: clock SysTick the same way (Renode default is 72 MHz)
+sysbus.nvic Frequency 16000000
+
+sysbus LoadELF $bin
+showAnalyzer sysbus.usart2
+
+# starting conditions of the simulated sensor
+sysbus.i2c1.si7021 Temperature 24.5
+sysbus.i2c1.si7021 Humidity 48.0

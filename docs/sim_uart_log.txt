@@ -1,0 +1,38 @@
+Sensor node v1.0.0 | STM32F407 @ 16 MHz | FreeRTOS V11.1.0
+commands: help | status | stats | set high <degC> | set low <degC> | period <ms> | mode text|bin
+#0 t=1.020s T=24.49C avg=24.49C RH=47.99% alarm=NORMAL
+#1 t=2.020s T=24.49C avg=24.49C RH=47.99% alarm=NORMAL
+#2 t=3.020s T=24.49C avg=24.49C RH=47.99% alarm=NORMAL
+#3 t=4.020s T=34.99C avg=24.49C RH=47.99% alarm=NORMAL
+#4 t=5.020s T=34.99C avg=26.59C RH=47.99% alarm=NORMAL
+#5 t=6.020s T=34.99C avg=27.99C RH=47.99% alarm=NORMAL
+#6 t=7.020s T=34.99C avg=28.99C RH=47.99% alarm=NORMAL
+#7 t=8.020s T=34.99C avg=29.74C RH=47.99% alarm=NORMAL
+#8 t=9.020s T=34.99C avg=31.05C RH=47.99% alarm=HIGH
+#9 t=10.020s T=34.99C avg=32.36C RH=47.99% alarm=HIGH
+#10 t=11.020s T=34.99C avg=33.67C RH=47.99% alarm=HIGH
+#11 t=12.020s T=34.99C avg=34.99C RH=47.99% alarm=HIGH
+#12 t=13.020s T=34.99C avg=34.99C RH=47.99% alarm=HIGH
+#13 t=14.020s T=34.99C avg=34.99C RH=47.99% alarm=HIGH
+#14 t=15.020s T=34.99C avg=34.99C RH=47.99% alarm=HIGH
+ok
+#15 t=16.020s T=34.99C avg=34.99C RH=47.99% alarm=NORMAL
+#16 t=17.020s T=34.99C avg=34.99C RH=47.99% alarm=NORMAL
+#17 t=18.020s T=34.99C avg=34.99C RH=47.99% alarm=NORMAL
+#18 t=19.020s T=4.99C avg=34.99C RH=79.99% alarm=NORMAL
+#19 t=20.020s T=4.99C avg=31.24C RH=79.99% alarm=NORMAL
+#20 t=21.020s T=4.99C avg=27.49C RH=79.99% alarm=NORMAL
+#21 t=22.020s T=4.99C avg=23.74C RH=79.99% alarm=NORMAL
+#22 t=23.020s T=4.99C avg=19.99C RH=79.99% alarm=NORMAL
+#23 t=24.020s T=4.99C avg=16.24C RH=79.99% alarm=NORMAL
+#24 t=25.020s T=4.99C avg=12.49C RH=79.99% alarm=NORMAL
+#25 t=26.020s T=4.99C avg=8.74C RH=79.99% alarm=LOW
+#26 t=27.020s T=4.99C avg=4.99C RH=79.99% alarm=LOW
+#27 t=28.020s T=4.99C avg=4.99C RH=79.99% alarm=LOW
+#28 t=29.020s T=4.99C avg=4.99C RH=79.99% alarm=LOW
+#29 t=30.020s T=4.99C avg=4.99C RH=79.99% alarm=LOW
+high=40.00C low=10.00C period=1000ms mode=text uptime=31s
+#30 t=31.020s T=4.99C avg=4.99C RH=79.99% alarm=LOW
+samples=31 i2c_errors=0 crc_errors=0 rx_dropped=0 heap_free=17264
+stack headroom (words): sensor=302 report=214 cli=202
+#31 t=32.020s T=4.99C avg=4.99C RH=79.99% alarm=LOW

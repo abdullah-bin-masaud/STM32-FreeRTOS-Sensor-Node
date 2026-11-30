@@ -1,0 +1,29 @@
+# Automated scenario (headless), checked by tools/sim_test.py:
+#  1. boot, 4 s at 24.5 C           -> samples, alarm NORMAL
+#  2. heat to 35 C for 12 s          -> moving average crosses 30 C -> alarm HIGH (red LED)
+#  3. CLI: "set high 40"             -> alarm returns to NORMAL
+#  4. cool to 5 C for 12 s           -> alarm LOW (blue LED)
+#  5. CLI: "status" and "stats"      -> configuration and task stack headroom
+mach create "sensor-node"
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery-kit.repl
+machine LoadPlatformDescriptionFromString "si7021: Sensors.SI70xx @ i2c1 0x40 { model: Model.SI7021 }"
+# the firmware runs from the 16 MHz HSI oscillator: clock SysTick the same way (Renode default is 72 MHz)
+sysbus.nvic Frequency 16000000
+sysbus LoadELF $bin
+showAnalyzer sysbus.usart2 Antmicro.Renode.Analyzers.LoggingUartAnalyzer
+sysbus.i2c1.si7021 Temperature 24.5
+sysbus.i2c1.si7021 Humidity 48.0
+
+emulation RunFor "4"
+sysbus.i2c1.si7021 Temperature 35.0
+emulation RunFor "12"
+sysbus.usart2 WriteLine "set high 40"
+emulation RunFor "3"
+sysbus.i2c1.si7021 Temperature 5.0
+sysbus.i2c1.si7021 Humidity 80.0
+emulation RunFor "12"
+sysbus.usart2 WriteLine "status"
+emulation RunFor "1"
+sysbus.usart2 WriteLine "stats"
+emulation RunFor "1"
+quit
